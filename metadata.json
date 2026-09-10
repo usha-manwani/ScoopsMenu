@@ -1,0 +1,6 @@
+{
+  "name": "Scoops Café & Gelato Menu",
+  "description": "Artisanal multilingual café and gelateria menu for Scoops in English, Spanish, German, and French.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

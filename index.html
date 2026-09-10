@@ -1,0 +1,2333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scoops Café & Gelato Menu</title>
+  <meta name="description" content="Verbatim multilingual café and gelateria menu for Scoops in English, Spanish, German, and French." />
+  <meta property="og:title" content="Scoops Café & Gelato Menu" />
+  <meta property="og:description" content="Verbatim multilingual café and gelateria menu for Scoops in English, Spanish, German, and French." />
+  
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 Icons CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    :root {
+      --bg-canvas: #f2f4f2;
+      --bg-surface: #ffffff;
+      --bg-accent-soft: #eaf0ec;
+      --text-espresso: #1a2421;
+      --text-body: #36443e;
+      --text-muted: #64736d;
+      --autumn-rust: #b35328;
+      --autumn-rust-hover: #9c441c;
+      --autumn-rust-soft: rgba(179, 83, 40, 0.09);
+      --autumn-rust-border: rgba(179, 83, 40, 0.22);
+      --cool-pine: #284437;
+      --cool-pine-hover: #1e352b;
+      --cool-pine-soft: rgba(40, 68, 55, 0.08);
+      --cool-sage: #4a675b;
+      --cider-gold: #be7526;
+      --cider-gold-soft: rgba(190, 117, 38, 0.12);
+      --border-parchment: #dde1dc;
+      --border-soft: #e7eae5;
+      --border-dotted: #c7cdc5;
+      --row-hover: rgba(40, 68, 55, 0.025);
+      --font-serif: "Playfair Display", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-body);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 1.5rem;
+    }
+
+    /* Top Language Switcher Bar */
+    .top-bar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-parchment);
+      padding: 0.55rem 1.25rem;
+      position: relative;
+      z-index: 101;
+    }
+
+    .top-bar-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .boutique-tag {
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cool-sage);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .boutique-tag i {
+      color: var(--autumn-rust);
+      font-size: 0.8rem;
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.15rem;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-parchment);
+      border-radius: 9999px;
+      padding: 0.18rem 0.3rem;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 0.22rem 0.55rem;
+      border-radius: 9999px;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .lang-btn:hover {
+      color: var(--text-espresso);
+    }
+
+    .lang-btn.active {
+      background: var(--autumn-rust);
+      color: #ffffff;
+      box-shadow: 0 1px 4px rgba(179, 83, 40, 0.35);
+    }
+
+    .lang-divider {
+      color: var(--border-parchment);
+      font-size: 0.68rem;
+      user-select: none;
+    }
+
+    /* Hero Header */
+    header {
+      background: linear-gradient(180deg, #ffffff 0%, var(--bg-canvas) 100%);
+      border-bottom: 1px solid var(--border-parchment);
+      padding: 1.6rem 1.25rem 1.25rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 4.5vw, 3.4rem);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text-espresso);
+      line-height: 1.1;
+      margin-bottom: 0.35rem;
+    }
+
+    .brand-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--autumn-rust);
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+    }
+
+    .header-ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .ornament-line {
+      width: 40px;
+      height: 1px;
+      background-color: var(--border-parchment);
+    }
+
+    .ornament-diamond {
+      color: var(--cool-sage);
+      font-size: 0.75rem;
+    }
+
+    .brand-subtitle {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.55;
+    }
+
+    /* Sticky Sub-Header Category Navigation */
+    .nav-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(242, 244, 242, 0.98);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-parchment);
+      padding: 0.45rem 0.75rem 0.4rem;
+      box-shadow: 0 3px 10px rgba(26, 36, 33, 0.06);
+    }
+
+    /* Two Main Sections (Drinks & Food) Toggle - Split Half-Section Box with Partition Line */
+    .main-sections-nav {
+      max-width: 440px;
+      width: 100%;
+      margin: 0 auto 0.45rem;
+      display: flex;
+      align-items: stretch;
+      background: #ffffff;
+      border: 1.5px solid var(--border-parchment);
+      border-radius: 8px;
+      padding: 3px;
+      box-shadow: 0 1px 3px rgba(26, 36, 33, 0.05);
+      position: relative;
+    }
+
+    .main-section-tab {
+      flex: 1 1 50%;
+      width: 50%;
+      background: transparent;
+      border: none;
+      color: var(--text-espresso);
+      padding: 0.42rem 0.5rem;
+      font-family: var(--font-serif);
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .main-section-tab i {
+      font-size: 0.8rem;
+      color: var(--autumn-rust);
+      transition: color 0.2s ease;
+    }
+
+    .main-section-tab:hover:not(.active) {
+      background: var(--bg-accent-soft);
+      color: var(--cool-pine);
+    }
+
+    .main-section-tab.active {
+      background: var(--cool-pine);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(27, 67, 50, 0.2);
+    }
+
+    .main-section-tab.active i {
+      color: #ffffff;
+    }
+
+    .main-section-partition {
+      width: 1.5px;
+      background: var(--border-parchment);
+      margin: 4px 1px;
+      flex-shrink: 0;
+      align-self: stretch;
+      border-radius: 1px;
+    }
+
+    .category-nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0.35rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 0.05rem 0.2rem;
+      align-items: center;
+    }
+
+    .category-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .category-btn {
+      white-space: nowrap;
+      background: #ffffff;
+      border: 1px solid var(--border-parchment);
+      color: var(--text-body);
+      padding: 0.36rem 0.75rem;
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 600;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 1px 2px rgba(26, 36, 33, 0.03);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      flex-shrink: 0;
+    }
+
+    .category-btn i {
+      font-size: 0.72rem;
+      color: var(--autumn-rust);
+      transition: color 0.2s ease;
+    }
+
+    .category-btn:hover {
+      background: var(--bg-accent-soft);
+      border-color: #ccd2cb;
+      color: var(--cool-pine);
+    }
+
+    .category-btn.active {
+      background: var(--cool-pine);
+      color: #ffffff;
+      border-color: var(--cool-pine);
+      box-shadow: 0 2px 8px rgba(40, 68, 55, 0.22);
+    }
+
+    .category-btn.active i {
+      color: #ffffff;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1100px;
+      margin: 1rem auto 1rem;
+      padding: 0 1.25rem;
+    }
+
+    /* Main Section Header Banner */
+    .main-section-banner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+      margin-top: 0.2rem;
+    }
+
+    .main-section-banner .banner-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border-parchment), transparent);
+    }
+
+    .main-banner-pill {
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--cool-pine);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: #ffffff;
+      padding: 0.24rem 0.85rem;
+      border-radius: 9999px;
+      border: 1px solid var(--border-parchment);
+      box-shadow: 0 1px 2px rgba(26, 36, 33, 0.03);
+    }
+
+    .main-banner-pill i {
+      color: var(--autumn-rust);
+      font-size: 0.8rem;
+    }
+
+    .menu-category-section {
+      background: #ffffff;
+      border: 1px solid var(--border-parchment);
+      border-radius: 10px;
+      padding: 0.75rem 0.85rem 0.85rem;
+      margin-bottom: 0.6rem;
+      scroll-margin-top: 92px;
+      box-shadow: 0 1px 3px rgba(26, 36, 33, 0.03);
+      animation: menuFadeIn 0.22s ease-out;
+    }
+
+    @keyframes menuFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(5px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .category-header {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      margin-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border-parchment);
+      padding-bottom: 0.45rem;
+      position: relative;
+    }
+
+    .category-header::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 36px;
+      height: 2px;
+      background: var(--autumn-rust);
+    }
+
+    .category-heading {
+      font-family: var(--font-serif);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-espresso);
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 0.38rem;
+    }
+
+    .category-heading .cat-icon {
+      color: var(--cool-pine);
+      font-size: 0.66rem;
+      width: 18px;
+      height: 18px;
+      background: var(--cool-pine-soft);
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .category-note {
+      font-size: 0.58rem;
+      color: var(--cool-sage);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .badge-highlight {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: var(--autumn-rust-soft);
+      color: var(--autumn-rust);
+      padding: 0.12rem 0.42rem;
+      border-radius: 5px;
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-top: 0.1rem;
+      width: fit-content;
+      border: 1px solid var(--autumn-rust-border);
+    }
+
+    .badge-highlight i {
+      font-size: 0.58rem;
+    }
+
+    /* Sub-section Group Headers */
+    .sub-section-title {
+      grid-column: 1 / -1;
+      font-family: var(--font-serif);
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--cool-pine);
+      margin-top: 0.5rem;
+      margin-bottom: 0.1rem;
+      padding-bottom: 0.15rem;
+      border-bottom: 1px solid var(--border-parchment);
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .sub-section-title:first-child {
+      margin-top: 0.08rem;
+    }
+
+    .sub-section-title i {
+      font-size: 0.58rem;
+      color: var(--autumn-rust);
+    }
+
+    /* Clean Menu List (No Separate Animated Boxes) */
+    .menu-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 2rem;
+      row-gap: 0;
+    }
+
+    .menu-list-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.35rem;
+      padding: 0.28rem 0.1rem;
+      border-bottom: 1px solid var(--border-soft);
+      transition: background-color 0.15s ease;
+    }
+
+    .menu-list-row:hover {
+      background-color: var(--row-hover);
+    }
+
+    .row-icon-wrap {
+      width: 15px;
+      height: 15px;
+      border-radius: 3px;
+      background: var(--cool-pine-soft);
+      color: var(--cool-sage);
+      border: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.5rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .row-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .row-main {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.45rem;
+    }
+
+    .item-name {
+      font-family: var(--font-sans);
+      font-size: 0.67rem;
+      font-weight: 600;
+      color: var(--text-espresso);
+      line-height: 1.35;
+    }
+
+    .smoothie-code-circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--cool-pine);
+      color: #ffffff;
+      font-size: 0.46rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      margin-right: 0.22rem;
+      vertical-align: middle;
+      position: relative;
+      top: -1px;
+      flex-shrink: 0;
+      box-shadow: 0 1px 2px rgba(40, 68, 55, 0.18);
+    }
+
+    .row-dots {
+      flex: 1;
+      border-bottom: 1px dotted var(--border-dotted);
+      margin: 0 0.25rem;
+      transform: translateY(-4px);
+      min-width: 8px;
+      opacity: 0.75;
+    }
+
+    .item-price {
+      font-family: var(--font-serif);
+      font-size: 0.70rem;
+      font-weight: 700;
+      color: var(--autumn-rust);
+      white-space: nowrap;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .item-description {
+      font-size: 0.60rem;
+      color: var(--text-muted);
+      line-height: 1.3;
+      margin-top: 0.08rem;
+      font-style: italic;
+    }
+
+    /* Extras Box in List Style */
+    .extras-box {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-parchment);
+      border-radius: 6px;
+      padding: 0.48rem 0.65rem;
+      margin-top: 0.55rem;
+      position: relative;
+    }
+
+    .extras-title {
+      font-family: var(--font-serif);
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: var(--cool-pine);
+      margin-bottom: 0.28rem;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .extras-title i {
+      color: var(--autumn-rust);
+      font-size: 0.58rem;
+    }
+
+    .extras-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 0.18rem 0.85rem;
+      font-size: 0.64rem;
+    }
+
+    .extra-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.2rem 0;
+      border-bottom: 1px dashed var(--border-parchment);
+      gap: 0.5rem;
+    }
+
+    .extra-item:last-child {
+      border-bottom: none;
+    }
+
+    .extra-label {
+      color: var(--text-body);
+      font-weight: 500;
+    }
+
+    .extra-price {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--autumn-rust);
+      white-space: nowrap;
+    }
+
+    /* Footer */
+    footer {
+      max-width: 1100px;
+      margin: 2rem auto 0;
+      padding: 1.5rem 1.25rem 1rem;
+      border-top: 1px solid var(--border-parchment);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-brand {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-espresso);
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-contact {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 0.75rem;
+      font-weight: 500;
+    }
+
+    .footer-contact a {
+      color: var(--autumn-rust);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .footer-contact a:hover {
+      color: var(--autumn-rust-hover);
+      text-decoration: underline;
+    }
+
+    .footer-note {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Dedicated Tablet & iPad Layout (768px - 1024px) */
+    @media (max-width: 1024px) {
+      header {
+        padding: 1.2rem 1rem 0.95rem;
+      }
+      .brand-title {
+        font-size: 2.2rem;
+        margin-bottom: 0.15rem;
+      }
+      .brand-eyebrow {
+        font-size: 0.76rem;
+        margin-bottom: 0.35rem;
+      }
+      .header-ornament {
+        margin-bottom: 0.35rem;
+      }
+      .brand-subtitle {
+        font-size: 0.88rem;
+        max-width: 540px;
+        line-height: 1.4;
+      }
+      .nav-wrapper {
+        padding: 0.45rem 0.65rem;
+      }
+      .category-btn {
+        padding: 0.32rem 0.68rem;
+        font-size: 0.72rem;
+      }
+      main {
+        margin: 1.15rem auto 0.75rem;
+        padding: 0 1rem;
+      }
+      .menu-category-section {
+        padding: 0.65rem 0.75rem 0.75rem;
+        margin-bottom: 0.6rem;
+      }
+      .menu-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 1.5rem;
+      }
+      footer {
+        margin: 1.25rem auto 0;
+        padding: 1.15rem 1rem 0.75rem;
+      }
+      .footer-brand {
+        font-size: 1.2rem;
+        margin-bottom: 0.3rem;
+      }
+      .footer-contact {
+        gap: 1.25rem;
+        margin-bottom: 0.45rem;
+        font-size: 0.84rem;
+      }
+      .footer-note {
+        font-size: 0.8rem;
+      }
+    }
+
+    /* Small Mobile Phones (e.g. <= 640px) */
+    @media (max-width: 640px) {
+      header {
+        padding: 1.1rem 0.85rem 0.85rem;
+      }
+      .brand-title {
+        font-size: 1.95rem;
+      }
+      .brand-subtitle {
+        font-size: 0.84rem;
+      }
+      .nav-wrapper {
+        padding: 0.38rem 0.5rem 0.35rem;
+      }
+      .main-sections-nav {
+        max-width: 100%;
+        margin-bottom: 0.35rem;
+        padding: 2.5px;
+        border-radius: 8px;
+      }
+      .main-section-tab {
+        padding: 0.36rem 0.3rem;
+        font-size: 0.78rem;
+        gap: 0.35rem;
+      }
+      .main-section-tab i {
+        font-size: 0.72rem;
+      }
+      .main-section-partition {
+        margin: 3px 1px;
+      }
+      .menu-category-section {
+        padding: 0.65rem 0.6rem 0.7rem;
+        border-radius: 9px;
+        margin-bottom: 0.6rem;
+        scroll-margin-top: 86px;
+      }
+      .category-heading {
+        font-size: 0.74rem;
+      }
+      .category-heading .cat-icon {
+        width: 16px;
+        height: 16px;
+        font-size: 0.62rem;
+      }
+      .menu-list {
+        grid-template-columns: 1fr;
+        column-gap: 0;
+      }
+      .menu-list-row {
+        padding: 0.25rem 0;
+        gap: 0.32rem;
+      }
+      .row-icon-wrap {
+        width: 14px;
+        height: 14px;
+        font-size: 0.46rem;
+      }
+      .item-name {
+        font-size: 0.64rem;
+      }
+      .item-price {
+        font-size: 0.66rem;
+      }
+      .top-bar-inner {
+        flex-direction: row;
+      }
+      .footer-contact {
+        flex-direction: column;
+        gap: 0.35rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Language Switcher Bar -->
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <div class="boutique-tag">
+        <i class="fa-solid fa-ice-cream"></i>
+        <span>Scoops Café</span>
+      </div>
+      <div class="lang-switcher" role="group" aria-label="Language selector">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <span class="lang-divider">|</span>
+        <button class="lang-btn" data-lang="es">ES</button>
+        <span class="lang-divider">|</span>
+        <button class="lang-btn" data-lang="de">DE</button>
+        <span class="lang-divider">|</span>
+        <button class="lang-btn" data-lang="fr">FR</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Header -->
+  <header>
+    <h1 class="brand-title">Scoops</h1>
+    <div class="brand-eyebrow">
+      <i class="fa-solid fa-mug-hot"></i>
+      <span>Café & Gelateria</span>
+      <i class="fa-solid fa-ice-cream"></i>
+    </div>
+    <div class="header-ornament">
+      <div class="ornament-line"></div>
+      <div class="ornament-diamond">✦</div>
+      <div class="ornament-line"></div>
+    </div>
+    <p class="brand-subtitle" id="brandSubtitle">Good vibes, great coffee, delicious ice cream... and so much more. Enjoy your experience.</p>
+  </header>
+
+  <!-- Sticky Category Sub-Header -->
+  <nav class="nav-wrapper" aria-label="Menu Categories">
+    <div class="main-sections-nav" id="mainSectionsNav">
+      <!-- Main sections tabs populated dynamically -->
+    </div>
+    <div class="category-nav" id="categoryNav">
+      <!-- Buttons populated dynamically from dictionary -->
+    </div>
+  </nav>
+
+  <main id="menuContainer">
+    <!-- Menu sections populated dynamically from dictionary -->
+  </main>
+
+  <footer>
+    <div class="footer-brand">Scoops</div>
+    <div class="footer-contact">
+      <span><span id="footerContactLabel">Contact:</span> <a href="mailto:gelateriascoops@gmail.com">gelateriascoops@gmail.com</a></span>
+      <span><span id="footerTelLabel">Tel:</span> <a href="tel:0034928322270">0034 928322270</a></span>
+    </div>
+    <p class="footer-note" id="footerNote">Rate us on tripadvisor, follow us on facebook and instragram....Thank you</p>
+  </footer>
+
+  <script>
+    const MENU_DATA = {
+      en: {
+        subtitle: "Good vibes, great coffee, delicious ice cream... and so much more. Enjoy your experience.",
+        contactLabel: "Contact:",
+        telLabel: "Tel:",
+        footerNote: "Rate us on tripadvisor, follow us on facebook and instragram....Thank you",
+        mainSections: [
+          { id: "drinks", title: "Drinks", icon: "fa-solid fa-mug-hot" },
+          { id: "food", title: "Food", icon: "fa-solid fa-utensils" }
+        ],
+        nav: {
+          drinks: "Drinks",
+          food: "Food",
+          allDrinks: "All Drinks",
+          allFood: "All Food",
+          coffeeTea: "Coffee & Tea",
+          coldDrinks: "Cold Drinks",
+          smoothies: "Smoothies",
+          icedTea: "Iced Tea",
+          alcoholicDrinks: "Alcoholic Drinks",
+          bubbleTeas: "Bubble Teas",
+          theIrresistibles: "Crepes / Waffles / Pancakes",
+          sandwichesRolls: "Sandwiches / Rolls",
+          cakesPastries: "Cakes & Pastries"
+        },
+        sections: [
+          {
+            id: "coffee-tea",
+            mainSection: "drinks",
+            title: "Coffee & Tea",
+            items: [
+              { name: "Espresso", price: "€ 2.00" },
+              { name: "Double Espresso", price: "€ 3.60" },
+              { name: "Coffee with Milk* (Large)", price: "€ 3.20" },
+              { name: "Cortado Corto* (Small Strong Coffee)", price: "€ 2.50" },
+              { name: "Bombón", price: "€ 2.50" },
+              { name: "Leche & Leche ( XL- € 3.90 )", price: "€ 2.90" },
+              { name: "Cortado Largo*", price: "€ 2.80" },
+              { name: "Café Latte*", price: "€ 4.20" },
+              { name: "Americano ( XL- € 3.20)", price: "€ 2.80" },
+              { name: "Cappuccino* ( XL- € 4.50)", price: "€ 3.90" },
+              { name: "Barraquito/Irish Coffee", price: "€ 6.90" },
+              { name: "Tea Bag", price: "€ 2.80" },
+              { name: "Infusions", price: "€ 3.50" },
+              { name: "Black Tea", price: "€ 3.50" },
+              { name: "Affogato ( With or without Cream )", price: "€ 5.90" },
+              { name: "Chai/Matcha Latte*", price: "€ 5.90" },
+              { name: "Cola Cao", price: "€ 3.50" },
+              { name: "Hot Chocolate", price: "€ 4.90" }
+            ],
+            extras: [
+              { label: "*Plant Milk", price: "– € 0.50 extra" },
+              { label: "Decaffeinated", price: "– € 0.30 extra" },
+              { label: "Extra Coffee Shot", price: "– € 1.80" },
+              { label: "Take away coffee tray", price: "– € 0.50" }
+            ]
+          },
+          {
+            id: "cold-drinks",
+            mainSection: "drinks",
+            title: "Cold Drinks",
+            items: [
+              { name: "Frappe (+0.50 Cream)", price: "€ 7.00" },
+              { name: "Iced coffee (with or without syrup)", price: "€ 6.50" },
+              { name: "Iced Matcha (with or without syrup)", price: "€ 6.90" },
+              { name: "Iced Teas ( select flavour)", price: "€ 5.90" },
+              { name: "Coffee with ice cream", price: "€ 7.90" },
+              { name: "Bubble tea", price: "€ 6.90/ € 7.20" },
+              { name: "Lemonade", price: "€ 5.90" },
+              { name: "Smoothie", price: "€ 6.90" },
+              { name: "Milkshakes", price: "€ 7.90" },
+              { name: "Soft drink can", price: "€ 2.90" },
+              { name: "Soft drink bottle 500ml", price: "€ 3.50" },
+              { name: "Water", price: "€ 1.90" },
+              { name: "Sparkling water", price: "€ 2.00" },
+              { name: "Orange juice (XL 6.90)", price: "€ 5.50" },
+              { name: "CapriSun", price: "€ 2.50" }
+            ],
+            extras: [
+              { label: "( Plant milk +0.50)" }
+            ]
+          },
+          {
+            id: "smoothies",
+            mainSection: "drinks",
+            title: "Smoothies",
+            badge: "All smoothies € 6.90",
+            items: [
+              { name: "B1 CARIBBEAN PASSION SMOOTHIE", desc: "Pineapple, Mango ,papaya" },
+              { name: "B2 BERRIES PARADISE SMOOTHIE", desc: "Strawberry, Blueberry, Cherry, Mango" },
+              { name: "B3 BLACKBERRY BLISS", desc: "Strawberry, blackberry, raspberry" },
+              { name: "B4 Blue Lighting", desc: "Mango, banana, pineapple, peach, coconut, blue spirulina" },
+              { name: "B5 TROPICAL HEAVEN SMOOTHIE", desc: "Melon, Mango, Pineapple, Kiwi" },
+              { name: "B6 DRAGON FRUIT MIX SMOOTHIE", desc: "Dragon Fruit, Strawberry, Mango" },
+              { name: "B7 TROPICAL COLADA SMOOTHIE", desc: "Banana, Pineapple, Coconut" },
+              { name: "B8 SUNNY SPLASH", desc: "Passion fruit, pineapple, mango, lemon" },
+              { name: "B13 VITALITY SMOOTHIE", desc: "Banana, Strawberry" },
+              { name: "B14 DELIGHTFUL SMOOTHIE", desc: "Mango, Banana, Açaí, Blueberry" },
+              { name: "B15 NATURE SQUEEZE SMOOTHIE", desc: "Passion Fruit, Mango, Pineapple, Carrot" },
+              { name: "B17 Green Booset", desc: "Banana, avocado, lemon, kale" }
+            ]
+          },
+          {
+            id: "iced-tea",
+            mainSection: "drinks",
+            title: "IcedTea",
+            badge: "All flavours € 5.90",
+            items: [
+              { name: "BLACKBERRY BLACK TEA" },
+              { name: "FOREST FRUITS BLACK TEA" },
+              { name: "PASSION FRUIT ROOIBOS" },
+              { name: "PIÑA COLADA GREEN TEA" },
+              { name: "PEAR ROOIBOS" },
+              { name: "MOJITO GREEN TEA" },
+              { name: "LEMON BLACK TEA" },
+              { name: "PEACH BLACK TEA" }
+            ]
+          },
+          {
+            id: "alcoholic-drinks",
+            mainSection: "drinks",
+            title: "Alcoholic Drinks",
+            items: [
+              { name: "Gin and Tonic", price: "€ 7.90" },
+              { name: "Baileys", price: "€ 6.50" },
+              { name: "Brandy", price: "€ 5.90" },
+              { name: "Hennessy", price: "€ 9.90" },
+              { name: "Whiskey + mixer", price: "€ 7.90" },
+              { name: "Black Label", price: "€ 7.90" },
+              { name: "Bacardi + mixer", price: "€ 7.90" },
+              { name: "White / Red Wine", price: "€ 5.90" },
+              { name: "Cava (Freixenet mini)", price: "€ 5.90" },
+              { name: "Sangria ½ liter", price: "€ 8.50" },
+              { name: "Sangria 1 liter", price: "€ 15.90" },
+              { name: "Vodka + mixer", price: "€ 7.90" },
+              { name: "Beer can 33 cl", price: "€ 2.50" },
+              { name: "Large beer can", price: "€ 3.50" },
+              { name: "Guinness", price: "€ 4.90" },
+              { name: "Magners", price: "€ 5.50" }
+            ]
+          },
+          {
+            id: "bubble-teas",
+            mainSection: "drinks",
+            title: "Bubble Teas",
+            badge: "€ 6.90 / € 7.20",
+            items: [
+              { name: "Matcha Tapioca" },
+              { name: "Taro Tapioca" },
+              { name: "Brown Sugar + Tapioca" },
+              { name: "Taro + Litchi bubbles" },
+              { name: "Matcha + Mango bubbles" },
+              { name: "Blackberry + Litchi bubbles" },
+              { name: "Peach + mango bubbles" },
+              { name: "Passion Fruit + mango bubbles" },
+              { name: "Forest Fruit + Strawberry bubbles" },
+              { name: "Pera + Strawberry bubbles" }
+            ]
+          },
+          {
+            id: "the-irresistibles",
+            mainSection: "food",
+            title: "CREPES / WAFFLES / PANCAKES",
+            groups: [
+              {
+                title: "CREPES",
+                items: [
+                  { name: "Crepe + sugar and lemon", price: "6.50" },
+                  { name: "Crepe + nutella / Syrup", price: "6.90" },
+                  { name: "Crepe + ham and Cheese", price: "7.50" },
+                  { name: "Crepe + nutella and Banana/Strawberry", price: "9.50" },
+                  { name: "Crepe + nutella and ice cream", price: "9.90" },
+                  { name: "Crepe + pistachio syrup and Cream", price: "9.90" }
+                ]
+              },
+              {
+                title: "WAFFLES",
+                items: [
+                  { name: "Waffle + sugar and lemon", price: "6.50" },
+                  { name: "Waffle + nutella / Syrup", price: "6.90" },
+                  { name: "Waffle + nutella and Banana / Strawberry", price: "9.50" },
+                  { name: "Waffle + nutella and Ice Cream", price: "9.90" },
+                  { name: "Waffle + pistachio syrup + Cream", price: "9.90" }
+                ]
+              },
+              {
+                title: "PANCAKES",
+                items: [
+                  { name: "Pancakes + sugar and lemon", price: "6.50" },
+                  { name: "Pancakes + nutella / Syrup", price: "6.90" },
+                  { name: "Pancakes + nutella and Banana / Strawberry", price: "9.50" },
+                  { name: "Pancakes + nutella and ice cream", price: "9.90" },
+                  { name: "Pancakes + Pistachio syrup + cream", price: "9.90" }
+                ]
+              },
+              {
+                title: "CREPES WAFFLES PANCAKES – Premium",
+                items: [
+                  { name: "Pistachio Fantasy", price: "€ 12.90", desc: "pistachio syrup, chopped pistachios, cream, a scoop of ice cream" },
+                  { name: "Cookies & Cream Delight", price: "€ 11.90", desc: "chocolate syrup, crushed cookies, cream, a scoop of ice cream" },
+                  { name: "Fruity", price: "€ 12.90", desc: "maple syrup, seasonal fruit, whipped cream, one scoop of sorbet" }
+                ]
+              }
+            ],
+            extrasTitle: "Extras",
+            extras: [
+              { label: "Scoop of ice cream", price: "€ 3.00" },
+              { label: "Cream/syrup/nutella", price: "€ 1.00" },
+              { label: "Fresh fruit (Strawberry, Banana)", price: "€ 2.00" },
+              { label: "Dry Fruits", price: "€ 2.00" },
+              { label: "Syrups available :- Caramel,Chocolate,Strawberry", fullWidth: true }
+            ]
+          },
+          {
+            id: "sandwiches-rolls",
+            mainSection: "food",
+            title: "SANDWICHES / ROLLS",
+            note: "AVAILABLE TILL 16.00 HOURS",
+            groups: [
+              {
+                title: "BAGUETTE",
+                items: [
+                  { name: "CHICKEN WITH SALAD", price: "6.90" },
+                  { name: "HAM AND CHEESE", price: "5.90" },
+                  { name: "TUNA WITH SALAD", price: "6.50" },
+                  { name: "HAM AND CHEESE WITH SALAD", price: "6.90" },
+                  { name: "CRISPY CHICKEN WITH SALAD", price: "7.50" }
+                ]
+              },
+              {
+                title: "SANDWICH",
+                items: [
+                  { name: "TOMATO AND CHEESE TOASTIE", price: "4.50" },
+                  { name: "CHICKEN WITH SALAD", price: "6.90" },
+                  { name: "HAM AND CHEESE TOASTIE", price: "4.90" },
+                  { name: "HAM, CHEESE AND ONION TOASTIE", price: "5.90" },
+                  { name: "HAM AND CHEESE WITH SALAD", price: "6.90" },
+                  { name: "CRISPY CHICKEN WITH SALAD", price: "6.90" },
+                  { name: "TUNA WITH SALAD", price: "6.90" }
+                ]
+              },
+              {
+                title: "CROISSANT",
+                items: [
+                  { name: "CHICKEN WITH SALAD", price: "6.50" },
+                  { name: "HAM AND CHEESE", price: "5.50" },
+                  { name: "TUNA WITH SALAD", price: "5.90" },
+                  { name: "HAM AND CHEESE WITH SALAD", price: "6.50" },
+                  { name: "CRISPY CHICKEN WITH SALAD", price: "6.50" }
+                ]
+              }
+            ],
+            extras: [
+              { label: "Extra Fillings", price: "€ 0.50" }
+            ]
+          },
+          {
+            id: "cakes-pastries",
+            mainSection: "food",
+            title: "CAKES & PASTRIES",
+            badge: "ADD ONE SCOOP OF ICE CREAM FOR €3.00",
+            items: [
+              { name: "Carrot Cake *", price: "6.50" },
+              { name: "Apple & Pecan Pie", price: "6.50" },
+              { name: "Apple & Caramel Pie", price: "5.90" },
+              { name: "Cheesecake *", price: "5.90" },
+              { name: "Brownie + one scoop of ice cream", price: "6.50" },
+              { name: "Croissant", price: "2.70" },
+              { name: "Croissant with filling (pistachio syrup / hazelnut spread)", price: "3.90" },
+              { name: "Donut", price: "2.50" },
+              { name: "Muffin", price: "3.50" },
+              { name: "Cookie – Vanilla / Chocolate", price: "3.50" }
+            ]
+          }
+        ]
+      },
+      es: {
+        subtitle: "Buenas vibras, excelente café, delicioso helado... y mucho más. Disfrute de su experiencia.",
+        contactLabel: "Contacto:",
+        telLabel: "Tel:",
+        footerNote: "Califícanos en TripAdvisor, síguenos en Facebook e Instagram... Gracias",
+        mainSections: [
+          { id: "drinks", title: "Bebidas", icon: "fa-solid fa-mug-hot" },
+          { id: "food", title: "Comida", icon: "fa-solid fa-utensils" }
+        ],
+        nav: {
+          drinks: "Bebidas",
+          food: "Comida",
+          allDrinks: "Todas las Bebidas",
+          allFood: "Toda la Comida",
+          coffeeTea: "Café y Té",
+          coldDrinks: "Bebidas Frías",
+          smoothies: "Smoothies",
+          icedTea: "Té Helado",
+          alcoholicDrinks: "Bebidas Alcohólicas",
+          bubbleTeas: "Bubble Teas",
+          theIrresistibles: "Crepes / Gofres / Tortitas",
+          sandwichesRolls: "Bocadillos / Sándwiches",
+          cakesPastries: "Tartas y Bollería"
+        },
+        sections: [
+          {
+            id: "coffee-tea",
+            mainSection: "drinks",
+            title: "Café y Té",
+            items: [
+              { name: "Café Espresso", price: "€ 2.00" },
+              { name: "Espresso Doble", price: "€ 3.60" },
+              { name: "Café con Leche*", price: "€ 3.20" },
+              { name: "Cortado Corto* (Café corto fuerte)", price: "€ 2.50" },
+              { name: "Café Bombón", price: "€ 2.50" },
+              { name: "Leche y Leche ( XL- € 3.90 )", price: "€ 2.90" },
+              { name: "Cortado Largo*", price: "€ 2.80" },
+              { name: "Café Latte*", price: "€ 4.20" },
+              { name: "Café Americano", price: "€ 2.80" },
+              { name: "Cappuccino*", price: "€ 3.90" },
+              { name: "Barraquito / Café Irlandés", price: "€ 6.90" },
+              { name: "Té en bolsita", price: "€ 2.80" },
+              { name: "Infusiones", price: "€ 3.50" },
+              { name: "Té Negro", price: "€ 3.50" },
+              { name: "Affogato (Con o sin nata)", price: "€ 5.90" },
+              { name: "Chai / Matcha Latte*", price: "€ 5.90" },
+              { name: "Cola Cao", price: "€ 3.50" },
+              { name: "Chocolate Caliente", price: "€ 4.90" }
+            ],
+            extras: [
+              { label: "*Leche vegetal", price: "– 0,50 € extra" },
+              { label: "Descafeinado", price: "– 0,30 € extra" },
+              { label: "Shot extra de café", price: "– 1,80 €" },
+              { label: "Bandeja para llevar", price: "– 0,50 €" }
+            ]
+          },
+          {
+            id: "cold-drinks",
+            mainSection: "drinks",
+            title: "Bebidas Frías",
+            items: [
+              { name: "Frappé (+0,50 Nata)", price: "€ 7.00" },
+              { name: "Café frio (con o sin sirope)", price: "€ 6.50" },
+              { name: "Matcha frio (con o sin sirope)", price: "€ 6.90" },
+              { name: "Té frios (elegir sabor)", price: "€ 5.90" },
+              { name: "Café con helado", price: "€ 7.90" },
+              { name: "Te de burbujas", price: "€ 6.90/ € 7.20" },
+              { name: "Lemonada", price: "€ 5.90" },
+              { name: "Smoothie(batido de frutas)", price: "€ 6.90" },
+              { name: "Batidos de helados", price: "€ 7.90" },
+              { name: "Refresco en lata", price: "€ 2.90" },
+              { name: "Refresco en botella 500ml", price: "€ 3.50" },
+              { name: "Agua", price: "€ 1.90" },
+              { name: "Agua con gas", price: "€ 2.00" },
+              { name: "Zumo de naranja (XL 6.90)", price: "€ 5.50" },
+              { name: "CapriSun", price: "€ 2.50" }
+            ],
+            extras: [
+              { label: "( Leche vegetal +0.50 )" }
+            ]
+          },
+          {
+            id: "smoothies",
+            mainSection: "drinks",
+            title: "Smoothies",
+            badge: "Todos los smoothies 6,90 €",
+            items: [
+              { name: "B1 CARIBBEAN PASSION SMOOTHIE", desc: "Piña, mango, papaya" },
+              { name: "B2 BERRIES PARADISE SMOOTHIE", desc: "Fresa, arándano, cereza, mango" },
+              { name: "B3 BLACKBERRY BLISS", desc: "Fresa, mora, frambuesa" },
+              { name: "B4 Blue Lighting", desc: "Mango, plátano, piña, melocotón, coco, espirulina azul" },
+              { name: "B5 TROPICAL HEAVEN SMOOTHIE", desc: "Melón, mango, piña, kiwi" },
+              { name: "B6 DRAGON FRUIT MIX SMOOTHIE", desc: "Pitahaya / fruta del dragón, fresa, mango" },
+              { name: "B7 TROPICAL COLADA SMOOTHIE", desc: "Plátano, piña, coco" },
+              { name: "B8 SUNNY SPLASH", desc: "Maracuyá, piña, mango, limón" },
+              { name: "B13 VITALITY SMOOTHIE", desc: "Plátano, fresa" },
+              { name: "B14 DELIGHTFUL SMOOTHIE", desc: "Mango, plátano, açaí, arándano" },
+              { name: "B15 NATURE SQUEEZE SMOOTHIE", desc: "Maracuyá, mango, piña, zanahoria" },
+              { name: "B17 Green Booset", desc: "Plátano, aguacate, limón, kale" }
+            ]
+          },
+          {
+            id: "iced-tea",
+            mainSection: "drinks",
+            title: "Té Helado",
+            badge: "Todos los sabores 5,90 €",
+            items: [
+              { name: "TÉ NEGRO MORA" },
+              { name: "TÉ NEGRO FRUTOS DEL BOSQUE" },
+              { name: "ROOIBOS MARACUYÁ" },
+              { name: "TÉ VERDE PIÑA COLADA" },
+              { name: "ROOIBOS PERA" },
+              { name: "TÉ VERDE MOJITO" },
+              { name: "TÉ NEGRO LIMÓN" },
+              { name: "TÉ NEGRO MELOCOTÓN" }
+            ]
+          },
+          {
+            id: "alcoholic-drinks",
+            mainSection: "drinks",
+            title: "Bebidas Alcohólicas",
+            items: [
+              { name: "Gin Tonic", price: "€ 7.90" },
+              { name: "Baileys", price: "€ 6.50" },
+              { name: "Brandy", price: "€ 5.90" },
+              { name: "Hennessy", price: "€ 9.90" },
+              { name: "Whisky + refresco", price: "€ 7.90" },
+              { name: "Black Label", price: "€ 7.90" },
+              { name: "Bacardi + refresco", price: "€ 7.90" },
+              { name: "Vino Blanco / Tinto", price: "€ 5.90" },
+              { name: "Cava (Freixenet mini)", price: "€ 5.90" },
+              { name: "Sangría ½ litro", price: "€ 8.50" },
+              { name: "Sangría 1 litro", price: "€ 15.90" },
+              { name: "Vodka + refresco", price: "€ 7.90" },
+              { name: "Cerveza en lata 33 cl", price: "€ 2.50" },
+              { name: "Cerveza en lata grande", price: "€ 3.50" },
+              { name: "Guinness", price: "€ 4.90" },
+              { name: "Magners", price: "€ 5.50" }
+            ]
+          },
+          {
+            id: "bubble-teas",
+            mainSection: "drinks",
+            title: "Bubble Teas",
+            badge: "€ 6.90 / € 7.20",
+            items: [
+              { name: "Matcha Tapioca"},
+              { name: "Taro Tapioca"},
+              { name: "Azúcar Moreno + Tapioca"},
+              { name: "Taro + Perlas de Lichi"},
+              { name: "Matcha + Perlas de Mango"},
+              { name: "Mora + Perlas de Lichi"},
+              { name: "Melocotón + Perlas de Mango"},
+              { name: "Maracuyá + Perlas de Mango"},
+              { name: "Frutos del Bosque + Perlas de Fresa"},
+              { name: "Pera + Perlas de Fresa"}
+            ]
+          },
+          {
+            id: "the-irresistibles",
+            mainSection: "food",
+            title: "CREPES / GOFRES / TORTITAS",
+            groups: [
+              {
+                title: "CREPES",
+                items: [
+                  { name: "Crepe + azúcar y limón", price: "6.50" },
+                  { name: "Crepe + Nutella / Sirope", price: "6.90" },
+                  { name: "Crepe + jamón y queso", price: "7.50" },
+                  { name: "Crepe + Nutella y plátano/fresa", price: "9.50" },
+                  { name: "Crepe + Nutella y helado", price: "9.90" },
+                  { name: "Crepe + sirope de pistacho y nata", price: "9.90" }
+                ]
+              },
+              {
+                title: "GOFRES",
+                items: [
+                  { name: "Gofre + azúcar y limón", price: "6.50" },
+                  { name: "Gofre + Nutella / Sirope", price: "6.90" },
+                  { name: "Gofre + Nutella y plátano / fresa", price: "9.50" },
+                  { name: "Gofre + Nutella y helado", price: "9.90" },
+                  { name: "Gofre + sirope de pistacho + nata", price: "9.90" }
+                ]
+              },
+              {
+                title: "TORTITAS",
+                items: [
+                  { name: "Tortitas + azúcar y limón", price: "6.50" },
+                  { name: "Tortitas + Nutella / Sirope", price: "6.90" },
+                  { name: "Tortitas + Nutella y plátano / fresa", price: "9.50" },
+                  { name: "Tortitas + Nutella y helado", price: "9.90" },
+                  { name: "Tortitas + sirope de pistacho + nata", price: "9.90" }
+                ]
+              },
+              {
+                title: "CREPES GOFRES TORTITAS – Premium",
+                items: [
+                  { name: "Fantasía de Pistacho", price: "€ 12.90", desc: "sirope de pistacho, pistachos troceados, nata, una bola de helado" },
+                  { name: "Delicia de Cookies & Cream", price: "€ 11.90", desc: "sirope de chocolate, galletas trituradas, nata, una bola de helado" },
+                  { name: "Frutal", price: "€ 12.90", desc: "sirope de arce, fruta de temporada, nata montada, una bola de sorbete" }
+                ]
+              }
+            ],
+            extrasTitle: "Extras",
+            extras: [
+              { label: "Bola de helado", price: "€ 3.00" },
+              { label: "Nata / sirope / Nutella", price: "€ 1.00" },
+              { label: "Fruta fresca (fresa, plátano)", price: "€ 2.00" },
+              { label: "Frutos secos", price: "€ 2.00" },
+              { label: "Siropes disponibles :- Caramelo, Chocolate, Fresa", fullWidth: true }
+            ]
+          },
+          {
+            id: "sandwiches-rolls",
+            mainSection: "food",
+            title: "BOCADILLOS / SÁNDWICHES",
+            note: "DISPONIBLE HASTA LAS 16:00 HORAS",
+            groups: [
+              {
+                title: "BAGUETTE",
+                items: [
+                  { name: "POLLO CON ENSALADA", price: "6.90" },
+                  { name: "JAMÓN Y QUESO", price: "5.90" },
+                  { name: "ATÚN CON ENSALADA", price: "6.50" },
+                  { name: "JAMÓN Y QUESO CON ENSALADA", price: "6.90" },
+                  { name: "POLLO CRUJIENTE CON ENSALADA", price: "7.50" }
+                ]
+              },
+              {
+                title: "SÁNDWICH",
+                items: [
+                  { name: "MIXTO TOSTADO DE TOMATE Y QUESO", price: "4.50" },
+                  { name: "POLLO CON ENSALADA", price: "6.90" },
+                  { name: "MIXTO TOSTADO DE JAMÓN Y QUESO", price: "4.90" },
+                  { name: "MIXTO TOSTADO DE JAMÓN, QUESO Y CEBOLLA", price: "5.90" },
+                  { name: "JAMÓN Y QUESO CON ENSALADA", price: "6.90" },
+                  { name: "POLLO CRUJIENTE CON ENSALADA", price: "6.90" },
+                  { name: "ATÚN CON ENSALADA", price: "6.90" }
+                ]
+              },
+              {
+                title: "CROISSANT",
+                items: [
+                  { name: "POLLO CON ENSALADA", price: "6.50" },
+                  { name: "JAMÓN Y QUESO", price: "5.50" },
+                  { name: "ATÚN CON ENSALADA", price: "5.90" },
+                  { name: "JAMÓN Y QUESO CON ENSALADA", price: "6.50" },
+                  { name: "POLLO CRUJIENTE CON ENSALADA", price: "6.50" }
+                ]
+              }
+            ],
+            extras: [
+              { label: "Ingredientes adicionales", price: "€ 0.50" }
+            ]
+          },
+          {
+            id: "cakes-pastries",
+            mainSection: "food",
+            title: "TARTAS Y BOLLERÍA",
+            badge: "AÑADIR UNA BOLA DE HELADO POR 3,00 €",
+            items: [
+              { name: "Tarta de Zanahoria *", price: "6.50" },
+              { name: "Tarta de Manzana y Nueces Pecanas", price: "6.50" },
+              { name: "Tarta de Manzana y Caramelo", price: "5.90" },
+              { name: "Tarta de Queso *", price: "5.90" },
+              { name: "Brownie + una bola de helado", price: "6.50" },
+              { name: "Croissant", price: "2.70" },
+              { name: "Croissant relleno (sirope de pistacho / crema de avellanas)", price: "3.90" },
+              { name: "Donut", price: "2.50" },
+              { name: "Muffin", price: "3.50" },
+              { name: "Cookie – Vainilla / Chocolate", price: "3.50" }
+            ]
+          }
+        ]
+      },
+      de: {
+        subtitle: "Gute Stimmung, großartiger Kaffee, köstliches Eis... und vieles mehr. Genießen Sie Ihren Besuch.",
+        contactLabel: "Kontakt:",
+        telLabel: "Tel:",
+        footerNote: "Bewerten Sie uns auf TripAdvisor, folgen Sie uns auf Facebook und Instagram... Danke",
+        mainSections: [
+          { id: "drinks", title: "Getränke", icon: "fa-solid fa-mug-hot" },
+          { id: "food", title: "Speisen", icon: "fa-solid fa-utensils" }
+        ],
+        nav: {
+          drinks: "Getränke",
+          food: "Speisen",
+          allDrinks: "Alle Getränke",
+          allFood: "Alle Speisen",
+          coffeeTea: "Kaffee & Tee",
+          coldDrinks: "Kalte Getränke",
+          smoothies: "Smoothies",
+          icedTea: "Eistee",
+          alcoholicDrinks: "Alkoholische Getränke",
+          bubbleTeas: "Bubble Teas",
+          theIrresistibles: "Crêpes / Waffeln / Pancakes",
+          sandwichesRolls: "Sandwiches / Baguettes",
+          cakesPastries: "Kuchen & Gebäck"
+        },
+        sections: [
+          {
+            id: "coffee-tea",
+            mainSection: "drinks",
+            title: "Kaffee & Tee",
+            items: [
+              { name: "Espresso", price: "€ 2.00" },
+              { name: "Doppelter Espresso", price: "€ 3.60" },
+              { name: "Milchkaffee*(Groß)", price: "€ 3.20" },
+              { name: "Cortado Corto* (Kleiner starker Kaffee)", price: "€ 2.50" },
+              { name: "Café Bombón", price: "€ 2.50" },
+              { name: "Leche & Leche ( XL- € 3.90 )", price: "€ 2.90" },
+              { name: "Cortado Largo*", price: "€ 2.80" },
+              { name: "Café Latte*", price: "€ 4.20" },
+              { name: "Americano", price: "€ 2.80" },
+              { name: "Cappuccino*", price: "€ 3.90" },
+              { name: "Barraquito / Irish Coffee", price: "€ 6.90" },
+              { name: "Teebeutel", price: "€ 2.80" },
+              { name: "Kräutertees / Aufgüsse", price: "€ 3.50" },
+              { name: "Schwarzer Tee", price: "€ 3.50" },
+              { name: "Affogato (Mit oder ohne Sahne)", price: "€ 5.90" },
+              { name: "Chai / Matcha Latte*", price: "€ 5.90" },
+              { name: "Cola Cao", price: "€ 3.50" },
+              { name: "Heiße Schokolade", price: "€ 4.90" }
+            ],
+            extras: [
+              { label: "*Pflanzenmilch", price: "– 0,50 € extra" },
+              { label: "Entkoffeiniert", price: "– 0,30 € extra" },
+              { label: "Zusätzlicher Espresso-Shot", price: "– 1,80 €" },
+              { label: "Kaffee-Tablett zum Mitnehmen", price: "– 0,50 €" }
+            ]
+          },
+          {
+            id: "cold-drinks",
+            mainSection: "drinks",
+            title: "Kalte Getränke",
+            items: [
+              { name: "Frappé (+0,50 Sahne)", price: "€ 7.00" },
+              { name: "Eiskaffee (mit oder ohne Sirup)", price: "€ 6.50" },
+              { name: "Eis-Matcha (mit oder ohne Sirup)", price: "€ 6.90" },
+              { name: "Eistees (Sorte wählen)", price: "€ 5.90" },
+              { name: "Kaffee mit Eis", price: "€ 7.90" },
+              { name: "Bubble Tea", price: "€ 6.90/ € 7.20" },
+              { name: "Limonade", price: "€ 5.90" },
+              { name: "Smoothie", price: "€ 6.90" },
+              { name: "Milchshakes", price: "€ 7.90" },
+              { name: "Softdrink Dose", price: "€ 2.90" },
+              { name: "Softdrink Flasche 500ml", price: "€ 3.50" },
+              { name: "Wasser", price: "€ 1.90" },
+              { name: "Mineralwasser mit Kohlensäure", price: "€ 2.00" },
+              { name: "Orangensaft (XL 6.90)", price: "€ 5.50" },
+              { name: "Capri-Sun", price: "€ 2.50" }
+            ],
+            extras: [
+              { label: "( Pflanzenmilch +0.50 )" }
+            ]
+          },
+          {
+            id: "smoothies",
+            mainSection: "drinks",
+            title: "Smoothies",
+            badge: "Alle Smoothies 6,90 €",
+            items: [
+              { name: "B1 CARIBBEAN PASSION SMOOTHIE", desc: "Ananas, Mango, Papaya" },
+              { name: "B2 BERRIES PARADISE SMOOTHIE", desc: "Erdbeere, Heidelbeere, Kirsche, Mango" },
+              { name: "B3 BLACKBERRY BLISS", desc: "Erdbeere, Brombeere, Himbeere" },
+              { name: "B4 Blue Lighting", desc: "Mango, Banane, Ananas, Pfirsich, Kokos, blaue Spirulina" },
+              { name: "B5 TROPICAL HEAVEN SMOOTHIE", desc: "Melone, Mango, Ananas, Kiwi" },
+              { name: "B6 DRAGON FRUIT MIX SMOOTHIE", desc: "Drachenfrucht, Erdbeere, Mango" },
+              { name: "B7 TROPICAL COLADA SMOOTHIE", desc: "Banane, Ananas, Kokos" },
+              { name: "B8 SUNNY SPLASH", desc: "Maracuja, Ananas, Mango, Zitrone" },
+              { name: "B13 VITALITY SMOOTHIE", desc: "Banane, Erdbeere" },
+              { name: "B14 DELIGHTFUL SMOOTHIE", desc: "Mango, Banane, Açaí, Heidelbeere" },
+              { name: "B15 NATURE SQUEEZE SMOOTHIE", desc: "Maracuja, Mango, Ananas, Karotte" },
+              { name: "B17 Green Booset", desc: "Banane, Avocado, Zitrone, Grünkohl" }
+            ]
+          },
+          {
+            id: "iced-tea",
+            mainSection: "drinks",
+            title: "Eistee",
+            badge: "Alle Sorten 5,90 €",
+            items: [
+              { name: "SCHWARZTEE BROMBEERE" },
+              { name: "SCHWARZTEE WALDFRÜCHTE" },
+              { name: "ROOIBOS MARACUJA" },
+              { name: "GRÜNTEE PIÑA COLADA" },
+              { name: "ROOIBOS BIRNE" },
+              { name: "GRÜNTEE MOJITO" },
+              { name: "SCHWARZTEE ZITRONE" },
+              { name: "SCHWARZTEE PFIRSICH" }
+            ]
+          },
+          {
+            id: "alcoholic-drinks",
+            mainSection: "drinks",
+            title: "Alkoholische Getränke",
+            items: [
+              { name: "Gin Tonic", price: "€ 7.90" },
+              { name: "Baileys", price: "€ 6.50" },
+              { name: "Weinbrand / Brandy", price: "€ 5.90" },
+              { name: "Hennessy", price: "€ 9.90" },
+              { name: "Whisky + Mischgetränk", price: "€ 7.90" },
+              { name: "Black Label", price: "€ 7.90" },
+              { name: "Bacardi + Mischgetränk", price: "€ 7.90" },
+              { name: "Weiß- / Rotwein", price: "€ 5.90" },
+              { name: "Cava (Freixenet mini)", price: "€ 5.90" },
+              { name: "Sangria ½ Liter", price: "€ 8.50" },
+              { name: "Sangria 1 Liter", price: "€ 15.90" },
+              { name: "Wodka + Mischgetränk", price: "€ 7.90" },
+              { name: "Dosenbier 33 cl", price: "€ 2.50" },
+              { name: "Große Bierdose", price: "€ 3.50" },
+              { name: "Guinness", price: "€ 4.90" },
+              { name: "Magners", price: "€ 5.50" }
+            ]
+          },
+          {
+            id: "bubble-teas",
+            mainSection: "drinks",
+            title: "Bubble Teas",
+            badge: "€ 6.90 / € 7.20",
+            items: [
+              { name: "Matcha Tapioka"},
+              { name: "Taro Tapioka"},
+              { name: "Brauner Zucker + Tapioka"},
+              { name: "Taro + Litschi-Bubbles"},
+              { name: "Matcha + Mango-Bubbles"},
+              { name: "Brombeere + Litschi-Bubbles"},
+              { name: "Pfirsich + Mango-Bubbles"},
+              { name: "Maracuja + Mango-Bubbles"},
+              { name: "Waldfrüchte + Erdbeer-Bubbles"},
+              { name: "Birne + Erdbeer-Bubbles"}
+            ]
+          },
+          {
+            id: "the-irresistibles",
+            mainSection: "food",
+            title: "CRÊPES / WAFFELN / PANCAKES",
+            groups: [
+              {
+                title: "CRÊPES",
+                items: [
+                  { name: "Crêpe + Zucker und Zitrone", price: "6.50" },
+                  { name: "Crêpe + Nutella / Sirup", price: "6.90" },
+                  { name: "Crêpe + Schinken und Käse", price: "7.50" },
+                  { name: "Crêpe + Nutella und Banane/Erdbeere", price: "9.50" },
+                  { name: "Crêpe + Nutella und Eis", price: "9.90" },
+                  { name: "Crêpe + Pistaziensirup und Sahne", price: "9.90" }
+                ]
+              },
+              {
+                title: "WAFFELN",
+                items: [
+                  { name: "Waffel + Zucker und Zitrone", price: "6.50" },
+                  { name: "Waffel + Nutella / Sirup", price: "6.90" },
+                  { name: "Waffel + Nutella und Banane / Erdbeere", price: "9.50" },
+                  { name: "Waffel + Nutella und Eis", price: "9.90" },
+                  { name: "Waffel + Pistaziensirup + Sahne", price: "9.90" }
+                ]
+              },
+              {
+                title: "PANCAKES",
+                items: [
+                  { name: "Pancakes + Zucker und Zitrone", price: "6.50" },
+                  { name: "Pancakes + Nutella / Sirup", price: "6.90" },
+                  { name: "Pancakes + Nutella und Banane / Erdbeere", price: "9.50" },
+                  { name: "Pancakes + Nutella und Eis", price: "9.90" },
+                  { name: "Pancakes + Pistaziensirup + Sahne", price: "9.90" }
+                ]
+              },
+              {
+                title: "CRÊPES WAFFELN PANCAKES – Premium",
+                items: [
+                  { name: "Pistazien-Traum", price: "€ 12.90", desc: "Pistaziensirup, gehackte Pistazien, Sahne, eine Kugel Eis" },
+                  { name: "Cookies & Cream Delight", price: "€ 11.90", desc: "Schokoladensirup, Keksbrösel, Sahne, eine Kugel Eis" },
+                  { name: "Früchte-Traum", price: "€ 12.90", desc: "Ahornsirup, saisonale Früchte, Schlagsahne, eine Kugel Sorbet" }
+                ]
+              }
+            ],
+            extrasTitle: "Extras",
+            extras: [
+              { label: "Kugel Eis", price: "€ 3.00" },
+              { label: "Sahne / Sirup / Nutella", price: "€ 1.00" },
+              { label: "Frische Früchte (Erdbeere, Banane)", price: "€ 2.00" },
+              { label: "Trockenfrüchte / Nüsse", price: "€ 2.00" },
+              { label: "Verfügbare Sirupe :- Karamell, Schokolade, Erdbeere", fullWidth: true }
+            ]
+          },
+          {
+            id: "sandwiches-rolls",
+            mainSection: "food",
+            title: "SANDWICHES / BAGUETTES",
+            note: "VERFÜGBAR BIS 16:00 UHR",
+            groups: [
+              {
+                title: "BAGUETTE",
+                items: [
+                  { name: "HÄHNCHEN MIT SALAT", price: "6.90" },
+                  { name: "SCHINKEN UND KÄSE", price: "5.90" },
+                  { name: "THUNFISCH MIT SALAT", price: "6.50" },
+                  { name: "SCHINKEN UND KÄSE MIT SALAT", price: "6.90" },
+                  { name: "KNUSPRIGES HÄHNCHEN MIT SALAT", price: "7.50" }
+                ]
+              },
+              {
+                title: "SANDWICH",
+                items: [
+                  { name: "TOMATEN-KÄSE-TOAST", price: "4.50" },
+                  { name: "HÄHNCHEN MIT SALAT", price: "6.90" },
+                  { name: "SCHINKEN-KÄSE-TOAST", price: "4.90" },
+                  { name: "SCHINKEN-, KÄSE- UND ZWIEBEL-TOAST", price: "5.90" },
+                  { name: "SCHINKEN UND KÄSE MIT SALAT", price: "6.90" },
+                  { name: "KNUSPRIGES HÄHNCHEN MIT SALAT", price: "6.90" },
+                  { name: "THUNFISCH MIT SALAT", price: "6.90" }
+                ]
+              },
+              {
+                title: "CROISSANT",
+                items: [
+                  { name: "HÄHNCHEN MIT SALAT", price: "6.50" },
+                  { name: "SCHINKEN UND KÄSE", price: "5.50" },
+                  { name: "THUNFISCH MIT SALAT", price: "5.90" },
+                  { name: "SCHINKEN UND KÄSE MIT SALAT", price: "6.50" },
+                  { name: "KNUSPRIGES HÄHNCHEN MIT SALAT", price: "6.50" }
+                ]
+              }
+            ],
+            extras: [
+              { label: "Zusätzliche Zutaten", price: "€ 0.50" }
+            ]
+          },
+          {
+            id: "cakes-pastries",
+            mainSection: "food",
+            title: "KUCHEN & GEBÄCK",
+            badge: "EINE KUGEL EIS HINZUFÜGEN FÜR 3,00 €",
+            items: [
+              { name: "Karottenkuchen *", price: "6.50" },
+              { name: "Apfel-Pekannuss-Kuchen", price: "6.50" },
+              { name: "Apfel-Karamell-Kuchen", price: "5.90" },
+              { name: "Käsekuchen *", price: "5.90" },
+              { name: "Brownie + eine Kugel Eis", price: "6.50" },
+              { name: "Croissant", price: "2.70" },
+              { name: "Gefülltes Croissant (Pistaziensirup / Haselnusscreme)", price: "3.90" },
+              { name: "Donut", price: "2.50" },
+              { name: "Muffin", price: "3.50" },
+              { name: "Cookie – Vanille / Schokolade", price: "3.50" }
+            ]
+          }
+        ]
+      },
+      fr: {
+        subtitle: "Bonnes ondes, excellent café, délicieuses glaces... et bien plus encore. Bonne dégustation.",
+        contactLabel: "Contact :",
+        telLabel: "Tél :",
+        footerNote: "Évaluez-nous sur TripAdvisor, suivez-nous sur Facebook et Instagram... Merci",
+        mainSections: [
+          { id: "drinks", title: "Boissons", icon: "fa-solid fa-mug-hot" },
+          { id: "food", title: "Nourriture", icon: "fa-solid fa-utensils" }
+        ],
+        nav: {
+          drinks: "Boissons",
+          food: "Nourriture",
+          allDrinks: "Toutes les Boissons",
+          allFood: "Toute la Nourriture",
+          coffeeTea: "Café & Thé",
+          coldDrinks: "Boissons Fraîches",
+          smoothies: "Smoothies",
+          icedTea: "Thé Glacé",
+          alcoholicDrinks: "Boissons Alcoolisées",
+          bubbleTeas: "Bubble Teas",
+          theIrresistibles: "Crêpes / Gaufres / Pancakes",
+          sandwichesRolls: "Sandwichs / Baguettes",
+          cakesPastries: "Gâteaux & Viennoiseries"
+        },
+        sections: [
+          {
+            id: "coffee-tea",
+            mainSection: "drinks",
+            title: "Café & Thé",
+            items: [
+              { name: "Café Expresso", price: "€ 2.00" },
+              { name: "Double Expresso", price: "€ 3.60" },
+              { name: "Café au Lait*(Grand)", price: "€ 3.20" },
+              { name: "Cortado Corto* (Café court serré)", price: "€ 2.50" },
+              { name: "Café Bombón", price: "€ 2.50" },
+              { name: "Leche & Leche ( XL- € 3.90 )", price: "€ 2.90" },
+              { name: "Cortado Largo*", price: "€ 2.80" },
+              { name: "Café Latte*", price: "€ 4.20" },
+              { name: "Café Américain", price: "€ 2.80" },
+              { name: "Cappuccino*", price: "€ 3.90" },
+              { name: "Barraquito / Café Irlandais", price: "€ 6.90" },
+              { name: "Sachet de thé", price: "€ 2.80" },
+              { name: "Infusions", price: "€ 3.50" },
+              { name: "Thé Noir", price: "€ 3.50" },
+              { name: "Affogato (Avec ou sans crème)", price: "€ 5.90" },
+              { name: "Chai / Matcha Latte*", price: "€ 5.90" },
+              { name: "Cola Cao", price: "€ 3.50" },
+              { name: "Chocolat Chaud", price: "€ 4.90" }
+            ],
+            extras: [
+              { label: "*Lait végétal", price: "– 0,50 € en supplément" },
+              { label: "Décaféiné", price: "– 0,30 € en supplément" },
+              { label: "Dose de café supplémentaire", price: "– 1,80 €" },
+              { label: "Porte-gobelets à emporter", price: "– 0,50 €" }
+            ]
+          },
+          {
+            id: "cold-drinks",
+            mainSection: "drinks",
+            title: "Boissons Fraîches",
+            items: [
+              { name: "Frappé (+0,50 Crème)", price: "€ 7.00" },
+              { name: "Café glacé (avec ou sans sirop)", price: "€ 6.50" },
+              { name: "Matcha glacé (avec ou sans sirop)", price: "€ 6.90" },
+              { name: "Thés glacés (choisir le parfum)", price: "€ 5.90" },
+              { name: "Café liégeois / avec glace", price: "€ 7.90" },
+              { name: "Bubble tea", price: "€ 6.90/ € 7.20" },
+              { name: "Limonade", price: "€ 5.90" },
+              { name: "Smoothie", price: "€ 6.90" },
+              { name: "Milkshakes", price: "€ 7.90" },
+              { name: "Boisson gazeuse en canette", price: "€ 2.90" },
+              { name: "Boisson gazeuse en bouteille 500ml", price: "€ 3.50" },
+              { name: "Eau plate", price: "€ 1.90" },
+              { name: "Eau gazeuse", price: "€ 2.00" },
+              { name: "Jus d'orange pressé (XL 6.90)", price: "€ 5.50" },
+              { name: "Capri-Sun", price: "€ 2.50" }
+            ],
+            extras: [
+              { label: "( Lait végétal +0.50 )" }
+            ]
+          },
+          {
+            id: "smoothies",
+            mainSection: "drinks",
+            title: "Smoothies",
+            badge: "Tous les smoothies 6,90 €",
+            items: [
+              { name: "B1 CARIBBEAN PASSION SMOOTHIE", desc: "Ananas, mangue, papaye" },
+              { name: "B2 BERRIES PARADISE SMOOTHIE", desc: "Fraise, myrtille, cerise, mangue" },
+              { name: "B3 BLACKBERRY BLISS", desc: "Fraise, mûre, framboise" },
+              { name: "B4 Blue Lighting", desc: "Mangue, banane, ananas, pêche, noix de coco, spiruline bleue" },
+              { name: "B5 TROPICAL HEAVEN SMOOTHIE", desc: "Melon, mangue, ananas, kiwi" },
+              { name: "B6 DRAGON FRUIT MIX SMOOTHIE", desc: "Fruit du dragon, fraise, mangue" },
+              { name: "B7 TROPICAL COLADA SMOOTHIE", desc: "Banane, ananas, noix de coco" },
+              { name: "B8 SUNNY SPLASH", desc: "Fruit de la passion, ananas, mangue, citron" },
+              { name: "B13 VITALITY SMOOTHIE", desc: "Banane, fraise" },
+              { name: "B14 DELIGHTFUL SMOOTHIE", desc: "Mangue, banane, açaï, myrtille" },
+              { name: "B15 NATURE SQUEEZE SMOOTHIE", desc: "Fruit de la passion, mangue, ananas, carotte" },
+              { name: "B17 Green Booset", desc: "Banane, avocat, citron, chou kale" }
+            ]
+          },
+          {
+            id: "iced-tea",
+            mainSection: "drinks",
+            title: "Thé Glacé",
+            badge: "Toutes les saveurs 5,90 €",
+            items: [
+              { name: "THÉ NOIR MÛRE" },
+              { name: "THÉ NOIR FRUITS DES BOIS" },
+              { name: "ROOIBOS FRUIT DE LA PASSION" },
+              { name: "THÉ VERT PIÑA COLADA" },
+              { name: "ROOIBOS POIRE" },
+              { name: "THÉ VERT MOJITO" },
+              { name: "THÉ NOIR CITRON" },
+              { name: "THÉ NOIR PÊCHE" }
+            ]
+          },
+          {
+            id: "alcoholic-drinks",
+            mainSection: "drinks",
+            title: "Boissons Alcoolisées",
+            items: [
+              { name: "Gin Tonic", price: "€ 7.90" },
+              { name: "Baileys", price: "€ 6.50" },
+              { name: "Brandy", price: "€ 5.90" },
+              { name: "Hennessy", price: "€ 9.90" },
+              { name: "Whisky + soda", price: "€ 7.90" },
+              { name: "Black Label", price: "€ 7.90" },
+              { name: "Bacardi + soda", price: "€ 7.90" },
+              { name: "Vin Blanc / Rouge", price: "€ 5.90" },
+              { name: "Cava (Freixenet mini)", price: "€ 5.90" },
+              { name: "Sangria ½ litre", price: "€ 8.50" },
+              { name: "Sangria 1 litre", price: "€ 15.90" },
+              { name: "Vodka + soda", price: "€ 7.90" },
+              { name: "Bière en canette 33 cl", price: "€ 2.50" },
+              { name: "Grande canette de bière", price: "€ 3.50" },
+              { name: "Guinness", price: "€ 4.90" },
+              { name: "Magners", price: "€ 5.50" }
+            ]
+          },
+          {
+            id: "bubble-teas",
+            mainSection: "drinks",
+            title: "Bubble Teas",
+            badge: "€ 6.90 / € 7.20",
+            items: [
+              { name: "Matcha Tapioca"},
+              { name: "Taro Tapioca"},
+              { name: "Sucre Roux + Tapioca"},
+              { name: "Taro + Perles de Litchi"},
+              { name: "Matcha + Perles de Mangue"},
+              { name: "Mûre + Perles de Litchi"},
+              { name: "Pêche + Perles de Mangue"},
+              { name: "Fruit de la Passion + Perles de Mangue"},
+              { name: "Fruits des Bois + Perles de Fraise"},
+              { name: "Poire + Perles de Fraise"}
+            ]
+          },
+          {
+            id: "the-irresistibles",
+            mainSection: "food",
+            title: "CRÊPES / GAUFRES / PANCAKES",
+            groups: [
+              {
+                title: "CRÊPES",
+                items: [
+                  { name: "Crêpe + sucre et citron", price: "6.50" },
+                  { name: "Crêpe + Nutella / Sirop", price: "6.90" },
+                  { name: "Crêpe + jambon et fromage", price: "7.50" },
+                  { name: "Crêpe + Nutella et banane/fraise", price: "9.50" },
+                  { name: "Crêpe + Nutella et glace", price: "9.90" },
+                  { name: "Crêpe + sirop de pistache et crème", price: "9.90" }
+                ]
+              },
+              {
+                title: "GAUFRES",
+                items: [
+                  { name: "Gaufre + sucre et citron", price: "6.50" },
+                  { name: "Gaufre + Nutella / Sirop", price: "6.90" },
+                  { name: "Gaufre + Nutella et banane / fraise", price: "9.50" },
+                  { name: "Gaufre + Nutella et glace", price: "9.90" },
+                  { name: "Gaufre + sirop de pistache + crème", price: "9.90" }
+                ]
+              },
+              {
+                title: "PANCAKES",
+                items: [
+                  { name: "Pancakes + sucre et citron", price: "6.50" },
+                  { name: "Pancakes + Nutella / Sirop", price: "6.90" },
+                  { name: "Pancakes + Nutella et banane / fraise", price: "9.50" },
+                  { name: "Pancakes + Nutella et glace", price: "9.90" },
+                  { name: "Pancakes + sirop de pistache + crème", price: "9.90" }
+                ]
+              },
+              {
+                title: "CRÊPES GAUFRES PANCAKES – Premium",
+                items: [
+                  { name: "Pistache Féerie", price: "€ 12.90", desc: "sirop de pistache, éclats de pistache, crème, une boule de glace" },
+                  { name: "Délice Cookies & Cream", price: "€ 11.90", desc: "sirop de chocolat, biscuits écrasés, crème, une boule de glace" },
+                  { name: "Fruité", price: "€ 12.90", desc: "sirop d'érable, fruits de saison, crème fouettée, une boule de sorbet" }
+                ]
+              }
+            ],
+            extrasTitle: "Suppléments",
+            extras: [
+              { label: "Boule de glace", price: "€ 3.00" },
+              { label: "Crème / sirop / Nutella", price: "€ 1.00" },
+              { label: "Fruits frais (fraise, banane)", price: "€ 2.00" },
+              { label: "Fruits secs", price: "€ 2.00" },
+              { label: "Sirops disponibles :- Caramel, Chocolat, Fraise", fullWidth: true }
+            ]
+          },
+          {
+            id: "sandwiches-rolls",
+            mainSection: "food",
+            title: "SANDWICHS / BAGUETTES",
+            note: "DISPONIBLE JUSQU'À 16H00",
+            groups: [
+              {
+                title: "BAGUETTE",
+                items: [
+                  { name: "POULET AVEC SALADE", price: "6.90" },
+                  { name: "JAMBON ET FROMAGE", price: "5.90" },
+                  { name: "THON AVEC SALADE", price: "6.50" },
+                  { name: "JAMBON ET FROMAGE AVEC SALADE", price: "6.90" },
+                  { name: "POULET CROUSTILLANT AVEC SALADE", price: "7.50" }
+                ]
+              },
+              {
+                title: "SANDWICH",
+                items: [
+                  { name: "TOASTÉ TOMATE ET FROMAGE", price: "4.50" },
+                  { name: "POULET AVEC SALADE", price: "6.90" },
+                  { name: "TOASTÉ JAMBON ET FROMAGE", price: "4.90" },
+                  { name: "TOASTÉ JAMBON, FROMAGE ET OIGNON", price: "5.90" },
+                  { name: "JAMBON ET FROMAGE AVEC SALADE", price: "6.90" },
+                  { name: "POULET CROUSTILLANT AVEC SALADE", price: "6.90" },
+                  { name: "THON AVEC SALADE", price: "6.90" }
+                ]
+              },
+              {
+                title: "CROISSANT",
+                items: [
+                  { name: "POULET AVEC SALADE", price: "6.50" },
+                  { name: "JAMBON ET FROMAGE", price: "5.50" },
+                  { name: "THON AVEC SALADE", price: "5.90" },
+                  { name: "JAMBON ET FROMAGE AVEC SALADE", price: "6.50" },
+                  { name: "POULET CROUSTILLANT AVEC SALADE", price: "6.50" }
+                ]
+              }
+            ],
+            extras: [
+              { label: "Ingrédients supplémentaires", price: "€ 0.50" }
+            ]
+          },
+          {
+            id: "cakes-pastries",
+            mainSection: "food",
+            title: "GÂTEAUX & VIENNOISERIES",
+            badge: "AJOUTEZ UNE BOULE DE GLACE POUR 3,00 €",
+            items: [
+              { name: "Carrot Cake *", price: "6.50" },
+              { name: "Tarte Pomme & Noix de Pécan", price: "6.50" },
+              { name: "Tarte Pomme & Caramel", price: "5.90" },
+              { name: "Cheesecake *", price: "5.90" },
+              { name: "Brownie + une boule de glace", price: "6.50" },
+              { name: "Croissant", price: "2.70" },
+              { name: "Croissant fourré (sirop de pistache / pâte à tartiner)", price: "3.90" },
+              { name: "Donut", price: "2.50" },
+              { name: "Muffin", price: "3.50" },
+              { name: "Cookie – Vanille / Chocolat", price: "3.50" }
+            ]
+          }
+        ]
+      }
+    };
+
+    const CATEGORY_ICONS = {
+      'all': 'fa-solid fa-layer-group',
+      'cakes-pastries': 'fa-solid fa-cake-candles',
+      'sandwiches-rolls': 'fa-solid fa-bread-slice',
+      'the-irresistibles': 'fa-solid fa-stroopwafel',
+      'coffee-tea': 'fa-solid fa-mug-hot',
+      'cold-drinks': 'fa-solid fa-glass-water',
+      'iced-tea': 'fa-solid fa-leaf',
+      'smoothies': 'fa-solid fa-blender',
+      'bubble-teas': 'fa-solid fa-circle-dot',
+      'alcoholic-drinks': 'fa-solid fa-wine-glass'
+    };
+
+    function getItemIcon(item, sectionId, groupTitle) {
+      const name = (item.name || '').toLowerCase();
+      const group = (groupTitle || '').toLowerCase();
+
+      if (sectionId === 'cakes-pastries') {
+        if (name.includes('croissant')) return 'fa-solid fa-bread-slice';
+        if (name.includes('donut')) return 'fa-solid fa-circle-notch';
+        if (name.includes('muffin')) return 'fa-solid fa-cake-candles';
+        if (name.includes('cookie')) return 'fa-solid fa-cookie';
+        if (name.includes('brownie')) return 'fa-solid fa-cookie-bite';
+        if (name.includes('pie') || name.includes('tarta') || name.includes('kuchen') || name.includes('tarte')) return 'fa-solid fa-cake-candles';
+        if (name.includes('cheesecake') || name.includes('queso') || name.includes('käse')) return 'fa-solid fa-cake-candles';
+        return 'fa-solid fa-cake-candles';
+      }
+
+      if (sectionId === 'sandwiches-rolls') {
+        if (name.includes('chicken') || name.includes('pollo') || name.includes('hähnchen') || name.includes('poulet')) return 'fa-solid fa-drumstick-bite';
+        if (name.includes('tuna') || name.includes('atún') || name.includes('thunfisch') || name.includes('thon')) return 'fa-solid fa-fish';
+        if (name.includes('ham') || name.includes('jamón') || name.includes('schinken') || name.includes('jambon') || name.includes('cheese') || name.includes('queso') || name.includes('fromage')) return 'fa-solid fa-cheese';
+        if (name.includes('tomato') || name.includes('tomate')) return 'fa-solid fa-seedling';
+        if (group.includes('croissant')) return 'fa-solid fa-bread-slice';
+        return 'fa-solid fa-bread-slice';
+      }
+
+      if (sectionId === 'the-irresistibles') {
+        if (group.includes('waffle') || group.includes('gofre') || group.includes('gaufre') || name.includes('waffle') || name.includes('gofre') || name.includes('gaufre')) return 'fa-solid fa-border-all';
+        if (group.includes('pancake') || group.includes('tortita') || name.includes('pancake') || name.includes('tortita')) return 'fa-solid fa-layer-group';
+        if (name.includes('fantasy') || name.includes('fantasía') || name.includes('traum') || name.includes('féerie') || name.includes('delight') || name.includes('delicia') || name.includes('délice') || name.includes('fruity') || name.includes('frutal') || name.includes('frucht') || name.includes('fruité')) return 'fa-solid fa-wand-magic-sparkles';
+        return 'fa-solid fa-stroopwafel';
+      }
+
+      if (sectionId === 'coffee-tea') {
+        if (name.includes('tea') || name.includes('té') || name.includes('tee') || name.includes('thé') || name.includes('infusion') || name.includes('matcha') || name.includes('chai')) return 'fa-solid fa-leaf';
+        if (name.includes('affogato')) return 'fa-solid fa-ice-cream';
+        if (name.includes('cola cao') || name.includes('chocolate') || name.includes('schokolade') || name.includes('chocolat')) return 'fa-solid fa-mug-hot';
+        return 'fa-solid fa-mug-hot';
+      }
+
+      if (sectionId === 'cold-drinks') {
+        if (name.includes('lemonade') || name.includes('limonada')) return 'fa-solid fa-lemon';
+        if (name.includes('smoothie')) return 'fa-solid fa-blender';
+        if (name.includes('milkshake') || name.includes('batido')) return 'fa-solid fa-ice-cream';
+        if (name.includes('water') || name.includes('agua') || name.includes('wasser') || name.includes('eau')) return 'fa-solid fa-droplet';
+        if (name.includes('orange') || name.includes('naranja') || name.includes('saft') || name.includes('jus')) return 'fa-solid fa-citrus';
+        if (name.includes('can') || name.includes('bottle') || name.includes('lata') || name.includes('botella') || name.includes('dose') || name.includes('flasche') || name.includes('canette') || name.includes('bouteille')) return 'fa-solid fa-bottle-water';
+        if (name.includes('caprisun') || name.includes('capri-sun')) return 'fa-solid fa-box-open';
+        if (name.includes('bubble')) return 'fa-solid fa-circle-dot';
+        if (name.includes('frappe') || name.includes('frappé') || name.includes('iced') || name.includes('helado') || name.includes('glacé')) return 'fa-solid fa-glass-water-droplet';
+        return 'fa-solid fa-glass-water';
+      }
+
+      if (sectionId === 'iced-tea') return 'fa-solid fa-leaf';
+      if (sectionId === 'smoothies') return 'fa-solid fa-blender';
+      if (sectionId === 'bubble-teas') return 'fa-solid fa-circle-dot';
+
+      if (sectionId === 'alcoholic-drinks') {
+        if (name.includes('beer') || name.includes('cerveza') || name.includes('bier') || name.includes('bière') || name.includes('guinness') || name.includes('magners')) return 'fa-solid fa-beer-mug-empty';
+        if (name.includes('wine') || name.includes('vino') || name.includes('wein') || name.includes('vin') || name.includes('cava') || name.includes('sangria') || name.includes('sangría')) return 'fa-solid fa-wine-glass';
+        return 'fa-solid fa-martini-glass-citrus';
+      }
+
+      return 'fa-solid fa-utensils';
+    }
+
+    let currentLanguage = 'en';
+    let currentMainSection = 'drinks';
+    let currentCategory = 'coffee-tea';
+
+    function renderNav(data) {
+      // 1. Render Main Sections (Drinks & Food)
+      const mainSectionsContainer = document.getElementById('mainSectionsNav');
+      const mainSectionsList = data.mainSections || [
+        { id: 'drinks', title: data.nav.drinks || 'Drinks', icon: 'fa-solid fa-mug-hot' },
+        { id: 'food', title: data.nav.food || 'Food', icon: 'fa-solid fa-utensils' }
+      ];
+
+      mainSectionsContainer.innerHTML = mainSectionsList.map((ms, idx) => `
+        ${idx > 0 ? '<div class="main-section-partition" aria-hidden="true"></div>' : ''}
+        <button class="main-section-tab ${ms.id === currentMainSection ? 'active' : ''}" data-main="${ms.id}">
+          <i class="${ms.icon}"></i>
+          <span>${ms.title}</span>
+        </button>
+      `).join('');
+
+      mainSectionsContainer.querySelectorAll('.main-section-tab').forEach(btn => {
+        btn.addEventListener('click', function () {
+          const mainId = this.getAttribute('data-main');
+          if (currentMainSection === mainId) return;
+          currentMainSection = mainId;
+          const firstSec = data.sections.find(s => s.mainSection === mainId);
+          if (firstSec) {
+            currentCategory = firstSec.id;
+          }
+          renderNav(data);
+          renderMenuContent(data);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      // 2. Render Categories for current main section
+      const navContainer = document.getElementById('categoryNav');
+      const currentSections = data.sections.filter(s => s.mainSection === currentMainSection);
+
+      if (!currentSections.some(s => s.id === currentCategory)) {
+        currentCategory = currentSections.length > 0 ? currentSections[0].id : '';
+      }
+
+      navContainer.innerHTML = currentSections.map(s => {
+        const icon = CATEGORY_ICONS[s.id] || 'fa-solid fa-utensils';
+        let label = s.title;
+        if (s.id === 'coffee-tea') label = data.nav.coffeeTea;
+        else if (s.id === 'cold-drinks') label = data.nav.coldDrinks;
+        else if (s.id === 'smoothies') label = data.nav.smoothies;
+        else if (s.id === 'iced-tea') label = data.nav.icedTea;
+        else if (s.id === 'alcoholic-drinks') label = data.nav.alcoholicDrinks;
+        else if (s.id === 'bubble-teas') label = data.nav.bubbleTeas;
+        else if (s.id === 'the-irresistibles') label = data.nav.theIrresistibles;
+        else if (s.id === 'sandwiches-rolls') label = data.nav.sandwichesRolls;
+        else if (s.id === 'cakes-pastries') label = data.nav.cakesPastries;
+
+        return `
+          <button class="category-btn ${s.id === currentCategory ? 'active' : ''}" data-category="${s.id}">
+            <i class="${icon}"></i>
+            <span>${label}</span>
+          </button>
+        `;
+      }).join('');
+
+      navContainer.querySelectorAll('.category-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+          const catId = this.getAttribute('data-category');
+          if (currentCategory === catId) return;
+          currentCategory = catId;
+          updateActiveNavButton(catId);
+          renderMenuContent(data);
+
+          // Keep header and brand visible by returning smoothly to the top
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
+    function updateActiveNavButton(catId) {
+      const navContainer = document.getElementById('categoryNav');
+      navContainer.querySelectorAll('.category-btn').forEach(b => {
+        const isActive = b.getAttribute('data-category') === catId;
+        b.classList.toggle('active', isActive);
+        if (isActive) {
+          // Scroll horizontally within the navigation tab bar only
+          const offset = b.offsetLeft - (navContainer.clientWidth / 2) + (b.clientWidth / 2);
+          navContainer.scrollTo({ left: offset, behavior: 'smooth' });
+        }
+      });
+    }
+
+    function renderMenuContent(data) {
+      const mainContainer = document.getElementById('menuContainer');
+      const section = data.sections.find(s => s.id === currentCategory) || data.sections[0];
+      if (!section) return;
+
+      const mainSecObj = (data.mainSections || []).find(m => m.id === currentMainSection) || {
+        title: currentMainSection === 'drinks' ? (data.nav.drinks || 'Drinks') : (data.nav.food || 'Food'),
+        icon: currentMainSection === 'drinks' ? 'fa-solid fa-mug-hot' : 'fa-solid fa-utensils'
+      };
+
+      function formatItemName(name, sectionId) {
+        if (sectionId === 'smoothies') {
+          const firstSpaceIdx = name.indexOf(' ');
+          if (firstSpaceIdx > 0) {
+            const firstWord = name.substring(0, firstSpaceIdx);
+            const rest = name.substring(firstSpaceIdx + 1);
+            return `<span class="smoothie-code-circle">${firstWord}</span>${rest}`;
+          }
+          return `<span class="smoothie-code-circle">${name}</span>`;
+        }
+        return name;
+      }
+
+      const catIcon = CATEGORY_ICONS[section.id] || 'fa-solid fa-utensils';
+
+      let html = `
+        <div class="main-section-banner">
+          <div class="banner-line"></div>
+          <div class="main-banner-pill">
+            <i class="${mainSecObj.icon}"></i>
+            <span>${mainSecObj.title}</span>
+          </div>
+          <div class="banner-line"></div>
+        </div>
+        <section class="menu-category-section" id="${section.id}" data-cat="${section.id}">
+          <div class="category-header">
+            <h2 class="category-heading">
+              <span class="cat-icon"><i class="${catIcon}"></i></span>
+              <span>${section.title}</span>
+            </h2>
+            ${section.badge ? `<span class="badge-highlight"><i class="fa-solid fa-star"></i> ${section.badge}</span>` : ''}
+            ${section.note ? `<span class="category-note"><i class="fa-regular fa-clock"></i> ${section.note}</span>` : ''}
+          </div>
+          <div class="menu-list">
+      `;
+
+      if (section.groups) {
+        section.groups.forEach(group => {
+          let groupIcon = 'fa-solid fa-utensils';
+          const gTitle = group.title.toLowerCase();
+          if (gTitle.includes('baguette') || gTitle.includes('sandwich')) groupIcon = 'fa-solid fa-bread-slice';
+          else if (gTitle.includes('croissant')) groupIcon = 'fa-solid fa-bread-slice';
+          else if (gTitle.includes('crepe') || gTitle.includes('crêpe')) groupIcon = 'fa-solid fa-stroopwafel';
+          else if (gTitle.includes('waffle') || gTitle.includes('gofre') || gTitle.includes('gaufre')) groupIcon = 'fa-solid fa-border-all';
+          else if (gTitle.includes('pancake') || gTitle.includes('tortita')) groupIcon = 'fa-solid fa-layer-group';
+          else if (gTitle.includes('premium')) groupIcon = 'fa-solid fa-wand-magic-sparkles';
+
+          html += `
+            <h3 class="sub-section-title">
+              <i class="${groupIcon}"></i>
+              <span>${group.title}</span>
+            </h3>
+          `;
+
+          group.items.forEach(item => {
+            const itemIcon = getItemIcon(item, section.id, group.title);
+            html += `
+              <div class="menu-list-row">
+                <div class="row-icon-wrap">
+                  <i class="${itemIcon}"></i>
+                </div>
+                <div class="row-content">
+                  <div class="row-main">
+                    <span class="item-name">${formatItemName(item.name, section.id)}</span>
+                    ${item.price ? `<span class="row-dots"></span><span class="item-price">${item.price}</span>` : ''}
+                  </div>
+                  ${item.desc ? `<p class="item-description">${item.desc}</p>` : ''}
+                </div>
+              </div>
+            `;
+          });
+        });
+      } else if (section.items) {
+        section.items.forEach(item => {
+          const itemIcon = getItemIcon(item, section.id, '');
+          html += `
+            <div class="menu-list-row">
+              <div class="row-icon-wrap">
+                <i class="${itemIcon}"></i>
+              </div>
+              <div class="row-content">
+                <div class="row-main">
+                  <span class="item-name">${formatItemName(item.name, section.id)}</span>
+                  ${item.price ? `<span class="row-dots"></span><span class="item-price">${item.price}</span>` : ''}
+                </div>
+                ${item.desc ? `<p class="item-description">${item.desc}</p>` : ''}
+              </div>
+            </div>
+          `;
+        });
+      }
+
+      html += `</div>`;
+
+      if (section.extras && section.extras.length > 0) {
+        html += `
+          <div class="extras-box">
+            <h4 class="extras-title">
+              <i class="fa-solid fa-plus"></i>
+              <span>${section.extrasTitle || 'Extras'}</span>
+            </h4>
+            <div class="extras-grid">
+              ${section.extras.map(extra => `
+                <div class="extra-item" ${extra.fullWidth ? 'style="grid-column: 1 / -1; border-top: 1px dashed var(--border-parchment); padding-top: 0.45rem; margin-top: 0.2rem;"' : ''}>
+                  <span class="extra-label">${extra.label}</span>
+                  ${extra.price ? `<span class="extra-price">${extra.price}</span>` : ''}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      html += `</section>`;
+      mainContainer.innerHTML = html;
+    }
+
+    function setLanguage(lang) {
+      if (!MENU_DATA[lang]) return;
+      currentLanguage = lang;
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+      });
+
+      const data = MENU_DATA[lang];
+
+      document.getElementById('brandSubtitle').textContent = data.subtitle;
+      document.getElementById('footerContactLabel').textContent = data.contactLabel;
+      document.getElementById('footerTelLabel').textContent = data.telLabel;
+      document.getElementById('footerNote').textContent = data.footerNote;
+
+      renderNav(data);
+      renderMenuContent(data);
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+          const lang = this.getAttribute('data-lang');
+          setLanguage(lang);
+        });
+      });
+
+      setLanguage('en');
+    });
+  </script>
+</body>
+</html>
